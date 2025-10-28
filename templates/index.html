@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Empregos Oiapoque - Vagas Disponíveis{% endblock %}
+
+{% block content %}
+<section class="vagas mt-5">
+  <div class="text-center mb-4">
+    <h2>Vagas Disponíveis</h2>
+    <p>Encontre a oportunidade ideal para você!</p>
+  </div>
+
+  <!-- 🔍 Campo de busca -->
+  <div class="busca text-center mb-4">
+    <form method="get" action="{{ url_for('index') }}">
+      <input type="text" name="busca" placeholder="Buscar vagas..." class="busca-input">
+      <select name="filtro" class="busca-select">
+        <option value="todas">Todas</option>
+        <option value="com">Com experiência</option>
+        <option value="sem">Sem experiência</option>
+      </select>
+      <button type="submit" class="busca-btn">Buscar</button>
+    </form>
+  </div>
+
+  <!-- 📋 Lista de vagas -->
+  <div class="vagas-lista">
+    {% if vagas %}
+      {% for vaga in vagas %}
+        <div class="vaga-card">
+          <h3>{{ vaga.vaga }}</h3>
+          <p><strong>Empresa:</strong> {{ vaga.empresa }}</p>
+          <p><strong>Descrição:</strong> {{ vaga.descricao }}</p>
+          <p><strong>Local:</strong> {{ vaga.local }}</p>
+          <p><strong>Experiência:</strong> {{ vaga.experiencia }}</p>
+
+          <p><strong>Enviar currículo:</strong>
+            {% if "@" in vaga.contato %}
+              <a href="mailto:{{ vaga.contato }}" target="_blank">E-mail</a>
+            {% elif "wa.me" in vaga.contato or "http" in vaga.contato %}
+              <a href="{{ vaga.contato }}" target="_blank">WhatsApp</a>
+            {% else %}
+              {{ vaga.contato }}
+            {% endif %}
+          </p>
+
+          <!-- 🗓️ Data de postagem -->
+          {% if vaga.data_criacao %}
+            <p class="data-vaga">
+              📅 <em>Postada em {{ vaga.data_criacao.strftime('%d/%m/%Y às %H:%M') }}</em>
+            </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center">Nenhuma vaga cadastrada ainda.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

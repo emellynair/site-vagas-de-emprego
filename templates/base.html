@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Empregos Oiapoque-AP{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<!-- BOTÃO VOLTAR AO TOPO -->
+<button id="voltarTopo" title="Voltar ao topo">⬆️</button>
+
+<script>
+  const topoBtn = document.getElementById("voltarTopo");
+
+  // Mostrar botão quando rolar a página
+  window.onscroll = function() {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      topoBtn.style.display = "block";
+    } else {
+      topoBtn.style.display = "none";
+    }
+  };
+
+  // Voltar ao topo suavemente
+  topoBtn.onclick = function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+</script>
+
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-inner">
+      <h1 class="titulo-site"><a href="{{ url_for('index') }}">EMPREGOS OIAPOQUE-AP</a></h1>
+      <nav>
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('sobre') }}">Sobre</a>
+        <a href="{{ url_for('contato') }}">Contato</a>
+        <a href="{{ url_for('login') }}">Entrar (Admin)</a>
+        {% if session.get('admin') %}
+          <a href="{{ url_for('painel') }}">Painel</a>
+          <a href="{{ url_for('cadastrar_vaga') }}">Cadastrar Vaga</a>
+          <a href="{{ url_for('logout') }}">Sair</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="container text-center">
+      <p>📢 Mande sua vaga agora mesmo para o contato 
+        <a href="https://wa.me/5596981035887" target="_blank">(96) 98103-5887</a> 
+        ou o Instagram 
+        <a href="https://instagram.com/empregosoiapoque" target="_blank">@empregosoiapoque</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+   <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <p>📢 Mande sua vaga agora mesmo para o contato 
+        <a href="https://wa.me/5596981035887" target="_blank">(96) 98103-5887</a> 
+        ou o Instagram 
+        <a href="https://instagram.com/empregosoiapoque" target="_blank">@empregosoiapoque</a>
+      </p>
+
+      <hr class="linha-footer">
+
+      <p class="copy">
+        © 2025 <strong>Empregos Oiapoque-AP</strong> — Todos os direitos reservados.<br>
+        Criado por <strong>Emelly Nair</strong>.
+      </p>
+    </div>
+  </footer>

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar Nova Vaga - Empregos Oiapoque-AP{% endblock %}
+
+{% block content %}
+<section class="cadastro-vaga mt-5">
+  <div class="container">
+    <h2 class="titulo-secao">Cadastrar Nova Vaga</h2>
+
+    <form method="POST" action="{{ url_for('cadastrar_vaga') }}" class="form-vaga">
+      <div class="form-group">
+        <label>Título da vaga:</label>
+        <input type="text" name="vaga" required>
+      </div>
+
+      <div class="form-group">
+        <label>Empresa:</label>
+        <input type="text" name="empresa" required>
+      </div>
+
+      <div class="form-group">
+        <label>Descrição:</label>
+        <textarea name="descricao" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Local:</label>
+        <input type="text" name="local" required>
+      </div>
+
+      <div class="form-group">
+        <label>Contato (WhatsApp, e-mail ou entrega presencial):</label>
+        <input type="text" name="contato" required>
+      </div>
+
+      <div class="form-group">
+        <label>Experiência:</label>
+        <select name="experiencia" required>
+          <option value="Com experiência">Com experiência</option>
+          <option value="Sem experiência">Sem experiência</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-primario">Salvar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

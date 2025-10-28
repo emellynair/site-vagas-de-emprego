@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Painel Administrativo - Empregos Oiapoque-AP{% endblock %}
+
+{% block content %}
+<section class="painel mt-5">
+  <div class="container">
+    <h2 class="titulo-secao">Painel Administrativo</h2>
+
+    <div class="painel-opcoes">
+      <a href="{{ url_for('cadastrar_vaga') }}" class="btn-primario">+ Cadastrar Nova Vaga</a>
+    </div>
+
+    <table class="tabela-vagas">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Empresa</th>
+          <th>Local</th>
+          <th>Contato</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vaga in vagas %}
+        <tr>
+          <td>{{ vaga.vaga }}</td>
+          <td>{{ vaga.empresa }}</td>
+          <td>{{ vaga.local }}</td>
+          <td>{{ vaga.contato }}</td>
+          <td>
+            <a href="{{ url_for('excluir_vaga', id=vaga.id) }}" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir esta vaga?')">🗑️ Excluir</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" style="text-align:center;">Nenhuma vaga cadastrada ainda.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
